@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolShell from '../../components/ToolShell.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+import { SITE_URL } from '../../config/site';
+import { TOOLS, getRelatedTools } from '../../data/tools';
+import type { ToolDefinition } from '../../data/types';
+
+export function getStaticPaths() {
+  return TOOLS.map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+
+interface Props {
+  tool: ToolDefinition;
+}
+
+const { tool } = Astro.props;
+const relatedTools = getRelatedTools(tool);
+const hubPath = tool.category === 'image' ? '/image-tools/' : '/video-tools/';
+const hubName = tool.category === 'image' ? 'Image Tools' : 'Video Tools';
+const canonicalPath = `/convert/${tool.slug}/`;
+
+const webAppLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: tool.h1,
+  url: `${SITE_URL}${canonicalPath}`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+};
+---
+
+<Base
+  title={tool.title}
+  description={tool.description}
+  canonicalPath={canonicalPath}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: hubName, path: hubPath },
+    { name: tool.name, path: canonicalPath },
+  ]}
+  structuredData={[webAppLd]}
+>
+  <h1>{tool.h1}</h1>
+  <p class="lead">
+    Free, private {tool.name.toLowerCase()} converter that runs in your browser with no file upload.
+  </p>
+
+  <ToolShell tool={tool} />
+
+  <AdSlot slotName={`tool-${tool.slug}-top`} format="banner" />
+
+  <section class="prose-section" aria-labelledby="howto-heading">
+    <h2 id="howto-heading">How to {tool.h1.toLowerCase()}</h2>
+    <ol class="steps-list">
+      {tool.steps.map((step) => (
+        <li>{step}</li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="prose-section" aria-labelledby="explainer-heading">
+    <h2 id="explainer-heading">{tool.explainerHeading}</h2>
+    {tool.explainerParagraphs.map((para) => (
+      <p>{para}</p>
+    ))}
+  </section>
+
+  <Faq items={tool.faq} />
+
+  <RelatedTools tools={relatedTools} />
+
+  <AdSlot slotName={`tool-${tool.slug}-bottom`} format="rectangle" />
+</Base>

@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT_EMAIL, SITE_NAME } from '../config/site';
+---
+
+<Base
+  title="Privacy Policy"
+  description={`Privacy Policy for ${SITE_NAME}: files are processed locally in your browser with zero uploads, plus clear details on analytics and advertising cookies.`}
+  canonicalPath="/privacy/"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Privacy Policy', path: '/privacy/' },
+  ]}
+>
+  <h1>Privacy Policy</h1>
+  <p class="lead">
+    {SITE_NAME} is built around a simple guarantee: your files stay on your device.
+  </p>
+
+  <div class="card">
+    <h2>1. File processing happens locally</h2>
+    <p>
+      All image and video conversions on {SITE_NAME} run locally inside your browser using JavaScript, Canvas APIs, Web Workers, and WebAssembly. Your selected files are never uploaded to our servers, stored in cloud storage, or shared with third parties.
+    </p>
+
+    <h2>2. No user accounts or personal data collection</h2>
+    <p>
+      You do not need to register or sign in to use any tool on {SITE_NAME}. We do not collect your name, email address, or file contents when you convert files.
+    </p>
+
+    <h2>3. Analytics</h2>
+    <p>
+      We may use privacy-friendly, cookieless web analytics to understand aggregate page visits and which tools are most helpful. These metrics do not track individual users across sites or inspect any files you process.
+    </p>
+
+    <h2>4. Advertising and cookies</h2>
+    <p>
+      To keep {SITE_NAME} free without subscriptions or limits, we may display third-party advertisements (such as Google AdSense). When advertising is active, third-party vendors, including Google, may use cookies or similar identifiers to serve ads based on your prior visits to this website or other websites.
+    </p>
+    <p>
+      Visitors in the European Economic Area (EEA), the United Kingdom, and Switzerland will be shown a consent prompt before non-essential or personalized advertising cookies are set. You can also manage or opt out of personalized advertising in your Google Ad Settings or via your browser cookie controls.
+    </p>
+
+    <h2>5. Contact</h2>
+    <p>
+      If you have questions about this Privacy Policy, email us at{' '}
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+    </p>
+  </div>
+</Base>

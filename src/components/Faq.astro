@@ -1,0 +1,21 @@
+---
+import type { ToolFaq } from '../data/types';
+
+interface Props {
+  items: ToolFaq[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="prose-section" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">Frequently asked questions</h2>
+  <div class="faq-list">
+    {items.map((item) => (
+      <details class="faq-item">
+        <summary>{item.question}</summary>
+        <p>{item.answer}</p>
+      </details>
+    ))}
+  </div>
+</section>

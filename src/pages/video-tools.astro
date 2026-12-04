@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { VIDEO_TOOLS } from '../data/tools';
+---
+
+<Base
+  title="Free Video & Audio Converters - No Upload"
+  description="Convert MOV to MP4, compress videos, make animated GIFs, convert MP4 to WebM, or extract MP3 audio right in your browser."
+  canonicalPath="/video-tools/"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Video Tools', path: '/video-tools/' },
+  ]}
+>
+  <h1>Free Browser Video &amp; Audio Converters</h1>
+  <p class="lead">
+    Powered by single-thread WebAssembly FFmpeg. Everything runs locally on your device—no waiting in upload queues and no server storage.
+  </p>
+
+  <div class="tool-grid">
+    {VIDEO_TOOLS.map((tool) => (
+      <a class="tool-card" href={`/convert/${tool.slug}/`}>
+        <span class="tool-card-badge">{tool.from} to {tool.to}</span>
+        <span class="tool-card-title">{tool.name}</span>
+        <span class="tool-card-desc">{tool.description}</span>
+      </a>
+    ))}
+  </div>
+
+  <AdSlot slotName="hub-video-bottom" format="banner" />
+</Base>

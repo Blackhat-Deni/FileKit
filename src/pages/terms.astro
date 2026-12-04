@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT_EMAIL, SITE_NAME } from '../config/site';
+---
+
+<Base
+  title="Terms of Use"
+  description={`Terms of Use for ${SITE_NAME} free browser-based file conversion tools.`}
+  canonicalPath="/terms/"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Terms of Use', path: '/terms/' },
+  ]}
+>
+  <h1>Terms of Use</h1>
+  <p class="lead">
+    Guidelines for using the free browser-based converters on {SITE_NAME}.
+  </p>
+
+  <div class="card">
+    <h2>1. Local tool usage</h2>
+    <p>
+      {SITE_NAME} provides client-side file conversion utilities free of charge. All processing occurs on your own hardware using your web browser.
+    </p>
+
+    <h2>2. Your responsibility for files</h2>
+    <p>
+      You retain full ownership and responsibility for the files you convert. Ensure you have the right to process and convert any media you open with these tools, and keep backups of important originals before discarding them.
+    </p>
+
+    <h2>3. No warranty</h2>
+    <p>
+      Tools are provided on an "as is" and "as available" basis. Browser capabilities, memory limits, and codec support vary across devices and operating systems, so we cannot guarantee that every file will convert successfully or meet a specific file size or quality target.
+    </p>
+
+    <h2>4. Limitation of liability</h2>
+    <p>
+      To the fullest extent permitted by law, {SITE_NAME} is not liable for any data loss, device slowdown, or indirect damages resulting from using these tools.
+    </p>
+
+    <h2>5. Contact</h2>
+    <p>
+      Questions about these terms may be sent to{' '}
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+    </p>
+  </div>
+</Base>

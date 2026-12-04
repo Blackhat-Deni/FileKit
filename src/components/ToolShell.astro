@@ -1,0 +1,225 @@
+---
+import type { ToolDefinition } from '../data/types';
+
+interface Props {
+  tool: ToolDefinition;
+}
+
+const { tool } = Astro.props;
+const { controls } = tool;
+
+const shellConfig = {
+  slug: tool.slug,
+  category: tool.category,
+  multiple: tool.multiple,
+  maxFileSizeMb: tool.maxFileSizeMb,
+  accept: tool.accept,
+  controls,
+};
+---
+
+<section
+  class="tool-shell"
+  aria-label={`${tool.name} converter`}
+  data-tool-shell
+  data-tool-config={JSON.stringify(shellConfig)}
+>
+  <div class="privacy-pill">
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path
+        fill-rule="evenodd"
+        d="M10 1.5a4 4 0 0 0-4 4v2H4.75A1.75 1.75 0 0 0 3 9.25v7.5c0 .966.784 1.75 1.75 1.75h10.5A1.75 1.75 0 0 0 17 16.75v-7.5a1.75 1.75 0 0 0-1.75-1.75H14v-2a4 4 0 0 0-4-4Zm2.5 6v-2a2.5 2.5 0 0 0-5 0v2h5Z"
+        clip-rule="evenodd"
+      />
+    </svg>
+    <span>100% browser-based — files never leave your device</span>
+  </div>
+
+  {tool.category === 'video' && (
+    <div class="notice notice-info" data-mobile-video-note hidden>
+      <strong>Mobile browser tip:</strong> Single-thread WebAssembly video processing uses substantial memory and runs slower on phones. Keep files under {tool.maxFileSizeMb} MB and close unused tabs if conversion stops.
+    </div>
+  )}
+
+  {tool.browserNote && (
+    <div class="notice notice-info">
+      {tool.browserNote}
+    </div>
+  )}
+
+  <div class="dropzone" data-dropzone>
+    <input
+      id="tool-file-input"
+      type="file"
+      accept={tool.accept}
+      multiple={tool.multiple}
+      aria-label={`Choose ${tool.acceptLabel} ${tool.multiple ? 'files' : 'file'}`}
+      data-file-input
+    />
+    <p class="dropzone-title">
+      Drop {tool.multiple ? 'files' : 'a file'} here, click to browse{tool.category === 'image' ? ', or paste from clipboard' : ''}
+    </p>
+    <p class="dropzone-hint">
+      Accepted: {tool.acceptLabel} · Max {tool.maxFileSizeMb} MB {tool.multiple ? 'per file' : ''}
+    </p>
+  </div>
+
+  <div data-selected-summary class="status-text" hidden></div>
+
+  {(controls.quality ||
+    controls.maxDimension ||
+    controls.outputFormat ||
+    controls.scale ||
+    controls.icoSizes ||
+    controls.webmCodec ||
+    controls.gifOptions ||
+    controls.videoResize720) && (
+    <div class="options-grid" data-options-panel>
+      {controls.outputFormat && (
+        <div class="field">
+          <label for="opt-output-format">{controls.outputFormat.label}</label>
+          <select id="opt-output-format" data-opt="outputFormat">
+            {controls.outputFormat.choices.map((choice) => (
+              <option value={choice.value} selected={choice.value === controls.outputFormat?.default}>
+                {choice.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      {controls.quality && (
+        <div class="field">
+          <label for="opt-quality">
+            Quality: <span data-quality-value>{Math.round(controls.quality.default * 100)}%</span>
+          </label>
+          <input
+            id="opt-quality"
+            type="range"
+            min={controls.quality.min}
+            max={controls.quality.max}
+            step={controls.quality.step}
+            value={controls.quality.default}
+            data-opt="quality"
+          />
+        </div>
+      )}
+
+      {controls.maxDimension && (
+        <div class="field">
+          <label for="opt-max-dim">Max width or height (px, optional)</label>
+          <input
+            id="opt-max-dim"
+            type="number"
+            min="16"
+            max="16000"
+            placeholder="Keep original size"
+            data-opt="maxDimension"
+          />
+        </div>
+      )}
+
+      {controls.scale && (
+        <div class="field">
+          <label for="opt-scale">Render scale</label>
+          <select id="opt-scale" data-opt="scale">
+            {controls.scale.choices.map((s) => (
+              <option value={String(s)} selected={s === controls.scale?.default}>
+                {s}x
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      {controls.icoSizes && (
+        <fieldset class="field" style="border:0;margin:0;padding:0;grid-column:1 / -1;">
+          <legend>Icon sizes to include</legend>
+          <div class="checkbox-group">
+            {controls.icoSizes.choices.map((size) => (
+              <label class="checkbox-label">
+                <input
+                  type="checkbox"
+                  value={String(size)}
+                  checked={controls.icoSizes?.defaults.includes(size)}
+                  data-opt-ico-size
+                />
+                <span>{size}×{size}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
+      {controls.webmCodec && (
+        <div class="field">
+          <label for="opt-webm-codec">Video codec</label>
+          <select id="opt-webm-codec" data-opt="webmCodec">
+            <option value="vp8" selected>VP8 (faster in browser)</option>
+            <option value="vp9">VP9 (smaller file, slower)</option>
+          </select>
+        </div>
+      )}
+
+      {controls.videoResize720 && (
+        <div class="field">
+          <label class="checkbox-label" style="margin-top:0.5rem;">
+            <input type="checkbox" data-opt="resize720" />
+            <span>Scale down to 720p max height</span>
+          </label>
+        </div>
+      )}
+
+      {controls.gifOptions && (
+        <>
+          <div class="field">
+            <label for="opt-gif-fps">Frame rate (FPS)</label>
+            <input id="opt-gif-fps" type="number" min="2" max="30" value="12" data-opt="gifFps" />
+          </div>
+          <div class="field">
+            <label for="opt-gif-width">Width (px)</label>
+            <input id="opt-gif-width" type="number" min="120" max="1280" value="480" data-opt="gifWidth" />
+          </div>
+          <div class="field">
+            <label for="opt-gif-start">Start time (sec, optional)</label>
+            <input id="opt-gif-start" type="number" min="0" step="0.1" placeholder="0" data-opt="gifStart" />
+          </div>
+          <div class="field">
+            <label for="opt-gif-end">End time (sec, optional)</label>
+            <input id="opt-gif-end" type="number" min="0" step="0.1" placeholder="Full clip" data-opt="gifEnd" />
+          </div>
+        </>
+      )}
+    </div>
+  )}
+
+  <div class="tool-actions">
+    <button type="button" class="btn btn-primary" data-convert-btn disabled>
+      Convert {tool.to}
+    </button>
+    <button type="button" class="btn btn-danger" data-cancel-btn hidden>
+      Cancel
+    </button>
+    <button type="button" class="btn btn-secondary" data-clear-btn hidden>
+      Clear
+    </button>
+    <button type="button" class="btn btn-secondary" data-zip-btn hidden>
+      Download all as ZIP
+    </button>
+  </div>
+
+  <div class="progress-wrap" data-progress-wrap hidden>
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-track>
+      <div class="progress-bar" data-progress-bar></div>
+    </div>
+  </div>
+
+  <p class="status-text" aria-live="polite" data-status-text></p>
+  <div class="notice notice-error" role="alert" data-error-box hidden></div>
+
+  <ul class="results-list" data-results-list aria-label="Converted files"></ul>
+</section>
+
+<script>
+  import '../scripts/tool-runner';
+</script>

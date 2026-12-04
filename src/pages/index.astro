@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { SITE_NAME } from '../config/site';
+import { IMAGE_TOOLS, VIDEO_TOOLS } from '../data/tools';
+---
+
+<Base
+  title={`${SITE_NAME} - Free Browser File Converters (No Upload)`}
+  rawTitle={true}
+  description={`Convert images and videos directly in your browser with ${SITE_NAME}. Free, private, zero file uploads—works with HEIC, WebP, AVIF, PNG, JPG, ICO, MP4, MOV, and GIF.`}
+  canonicalPath="/"
+>
+  <h1>Free File Converters — 100% Private, In Your Browser</h1>
+  <p class="lead">
+    Convert photos and videos on your own device using modern browser APIs and WebAssembly. Your files are never uploaded to any server.
+  </p>
+
+  <section aria-labelledby="image-tools-heading">
+    <h2 id="image-tools-heading">Image converters</h2>
+    <div class="tool-grid">
+      {IMAGE_TOOLS.map((tool) => (
+        <a class="tool-card" href={`/convert/${tool.slug}/`}>
+          <span class="tool-card-badge">{tool.from} to {tool.to}</span>
+          <span class="tool-card-title">{tool.name}</span>
+          <span class="tool-card-desc">{tool.description}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <AdSlot slotName="home-mid" format="banner" />
+
+  <section aria-labelledby="video-tools-heading">
+    <h2 id="video-tools-heading">Video &amp; audio converters</h2>
+    <div class="tool-grid">
+      {VIDEO_TOOLS.map((tool) => (
+        <a class="tool-card" href={`/convert/${tool.slug}/`}>
+          <span class="tool-card-badge">{tool.from} to {tool.to}</span>
+          <span class="tool-card-title">{tool.name}</span>
+          <span class="tool-card-desc">{tool.description}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,35 @@
+---
+import { ADSENSE_CLIENT } from '../config/site';
+
+interface Props {
+  slotName: string;
+  format?: 'banner' | 'rectangle';
+}
+
+const { slotName, format = 'banner' } = Astro.props;
+const isEnabled = Boolean(ADSENSE_CLIENT);
+---
+
+{isEnabled && (
+  <aside
+    class={`ad-slot ad-slot-${format}`}
+    aria-label="Advertisement"
+    data-ad-slot-name={slotName}
+  >
+    <ins
+      class="adsbygoogle"
+      style="display:block;width:100%"
+      data-ad-client={ADSENSE_CLIENT}
+      data-ad-slot={slotName}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    />
+    <script is:inline>
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (_err) {
+        // Ad script loads asynchronously after page load.
+      }
+    </script>
+  </aside>
+)}

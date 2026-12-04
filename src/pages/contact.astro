@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT_EMAIL, SITE_NAME } from '../config/site';
+---
+
+<Base
+  title="Contact"
+  description={`Get in touch with ${SITE_NAME} to report a bug, suggest a converter tool, or ask a question.`}
+  canonicalPath="/contact/"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path: '/contact/' },
+  ]}
+>
+  <h1>Contact {SITE_NAME}</h1>
+  <p class="lead">
+    Found a broken conversion, browser quirk, or format you need? Let us know.
+  </p>
+
+  <div class="card">
+    <h2>Email</h2>
+    <p>
+      You can reach us directly at{' '}
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+    </p>
+    <p>
+      When reporting a conversion issue, please mention your browser (for example Chrome, Safari, or Firefox), your operating system, and which tool page you were using. Please do not email sensitive personal files.
+    </p>
+  </div>
+</Base>

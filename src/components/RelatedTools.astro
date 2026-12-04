@@ -1,0 +1,24 @@
+---
+import type { ToolDefinition } from '../data/types';
+
+interface Props {
+  tools: ToolDefinition[];
+}
+
+const { tools } = Astro.props;
+---
+
+{tools.length > 0 && (
+  <section class="prose-section" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related converters</h2>
+    <div class="tool-grid">
+      {tools.map((tool) => (
+        <a class="tool-card" href={`/convert/${tool.slug}/`}>
+          <span class="tool-card-badge">{tool.from} to {tool.to}</span>
+          <span class="tool-card-title">{tool.name}</span>
+          <span class="tool-card-desc">{tool.description}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

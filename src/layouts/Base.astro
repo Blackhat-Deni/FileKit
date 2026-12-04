@@ -1,0 +1,156 @@
+---
+import { ADSENSE_CLIENT, SITE_NAME, SITE_URL } from '../config/site';
+import '../styles/global.css';
+
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  breadcrumbs?: BreadcrumbItem[];
+  structuredData?: Record<string, unknown>[];
+  rawTitle?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  breadcrumbs = [],
+  structuredData = [],
+  rawTitle = false,
+} = Astro.props;
+
+const fullTitle = rawTitle ? title : `${title} | ${SITE_NAME}`;
+const normalizedPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
+const canonicalUrl = `${SITE_URL}${normalizedPath}`;
+const currentPath = Astro.url.pathname;
+
+const breadcrumbLd =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: crumb.name,
+          item: `${SITE_URL}${crumb.path}`,
+        })),
+      }
+    : null;
+
+const allJsonLd = [...(breadcrumbLd ? [breadcrumbLd] : []), ...structuredData];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {allJsonLd.map((item) => (
+      <script type="application/ld+json" set:html={JSON.stringify(item)} />
+    ))}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#1849A9" />
+            <path
+              d="M9 11.5h10.5m0 0-3-3m3 3-3 3M23 20.5H12.5m0 0 3-3m-3 3 3 3"
+              stroke="#FFFFFF"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+          </svg>
+          <span>{SITE_NAME}</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="/image-tools/" aria-current={currentPath.startsWith('/image-tools') ? 'page' : undefined}>
+            Image Tools
+          </a>
+          <a href="/video-tools/" aria-current={currentPath.startsWith('/video-tools') ? 'page' : undefined}>
+            Video Tools
+          </a>
+          <a href="/about/" aria-current={currentPath.startsWith('/about') ? 'page' : undefined}>
+            About
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <div class="container">
+        {breadcrumbs.length > 0 && (
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumbs">
+              {breadcrumbs.map((crumb, idx) => (
+                <li>
+                  {idx < breadcrumbs.length - 1 ? (
+                    <a href={crumb.path}>{crumb.name}</a>
+                  ) : (
+                    <span aria-current="page">{crumb.name}</span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>{SITE_NAME}</strong> — Free browser-based file converters. All conversions run on your device; your files are never uploaded.
+        </div>
+        <div class="footer-links">
+          <a href="/image-tools/">Image Tools</a>
+          <a href="/video-tools/">Video Tools</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Use</a>
+        </div>
+      </div>
+    </footer>
+
+    {ADSENSE_CLIENT && (
+      <script
+        is:inline
+        define:vars={{ adsenseClient: ADSENSE_CLIENT }}
+      >
+        window.addEventListener('load', function () {
+          var script = document.createElement('script');
+          script.async = true;
+          script.crossOrigin = 'anonymous';
+          script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(adsenseClient);
+          document.head.appendChild(script);
+        }, { once: true });
+      </script>
+    )}
+  </body>
+</html>

@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_NAME } from '../config/site';
+---
+
+<Base
+  title="About"
+  description={`Learn how ${SITE_NAME} converts image and video files locally in your browser without uploading them to a server.`}
+  canonicalPath="/about/"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about/' },
+  ]}
+>
+  <h1>About {SITE_NAME}</h1>
+  <p class="lead">
+    Fast, private file format conversion that runs entirely inside your web browser.
+  </p>
+
+  <div class="card">
+    <h2>Why local conversion matters</h2>
+    <p>
+      Traditional online converters ask you to upload your personal photos or videos to a remote server, wait in a queue, and download the result back. That wastes bandwidth and exposes private files to third-party storage.
+    </p>
+    <p>
+      {SITE_NAME} uses modern browser capabilities—such as the Canvas API, Web Workers, and WebAssembly—to decode and re-encode files directly on your device. Once a tool page loads, your files never leave your computer or phone.
+    </p>
+
+    <h2>Supported tools</h2>
+    <p>
+      We focus on everyday format conversions that people run into on phones, cameras, and the web: converting iPhone HEIC photos to JPG, turning WebP downloads into JPG or PNG, optimizing images into WebP or AVIF, creating favicon ICO files, and transcoding or compressing common video formats with WebAssembly FFmpeg.
+    </p>
+  </div>
+</Base>
